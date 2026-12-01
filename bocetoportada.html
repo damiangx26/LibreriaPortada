@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Librería Escolar Pedro Poveda</title>
+    <!-- Tipografía limpia y moderna (punto medio entre formal y amigable) -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* RESET BÁSICO Y TIPOGRAFÍA */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FAF7F2; /* Fondo crema cálido */
+            color: #2E3330; /* Gris carbón suave para lectura cómoda */
+            line-height: 1.6;
+        }
+
+        /* HEADER MINIMALISTA */
+        .header {
+            background-color: #FAF7F2;
+            border-bottom: 1px solid #E5DFD3;
+            padding: 18px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .contenedor-header {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .marca {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-circulo {
+            width: 42px;
+            height: 42px;
+            background-color: #5C7362; /* Verde salvia apagado */
+            color: #FAF7F2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .texto-marca h1 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2E3330;
+            line-height: 1.2;
+        }
+
+        .texto-marca span {
+            font-size: 12px;
+            color: #787D79;
+        }
+
+        .navegacion {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .navegacion a {
+            text-decoration: none;
+            color: #4A504C;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .navegacion a:hover {
+            color: #5C7362;
+        }
+
+        .navegacion .btn-acceso {
+            background-color: #EFECE6;
+            color: #2E3330;
+            padding: 9px 18px;
+            border-radius: 20px;
+            border: 1px solid #DCD5C7;
+            transition: all 0.3s ease;
+        }
+
+        .navegacion .btn-acceso:hover {
+            background-color: #5C7362;
+            color: #FFFFFF;
+            border-color: #5C7362;
+        }
+
+        /* SECCIÓN HERO */
+        .hero {
+            padding: 70px 5%;
+            background-color: #FAF7F2;
+        }
+
+        .contenedor-hero {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .hero-texto {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .etiqueta-suave {
+            display: inline-block;
+            background-color: #EFECE6;
+            color: #5C7362;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .hero-texto h2 {
+            font-size: 42px;
+            line-height: 1.15;
+            color: #262B28;
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        .hero-texto p {
+            font-size: 16px;
+            color: #636965;
+            margin-bottom: 30px;
+            max-width: 480px;
+        }
+
+        .hero-botones {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* BOTONES CON DISEÑO Y TRANSICIÓN */
+        .btn-primario {
+            background-color: #5C7362;
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 13px 26px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(92, 115, 98, 0.2);
+            transition: transform 0.2s ease, background-color 0.3s ease;
+        }
+
+        .btn-primario:hover {
+            background-color: #4A5E50;
+            transform: translateY(-2px);
+        }
+
+        .btn-secundario {
+            background-color: transparent;
+            color: #2E3330;
+            text-decoration: none;
+            padding: 13px 26px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid #D5CEC0;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-secundario:hover {
+            background-color: #EFECE6;
+        }
+
+        .hero-imagen {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .hero-imagen img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(46, 51, 48, 0.08);
+            display: block;
+        }
+
+        /* SECCIÓN CATEGORÍAS */
+        .categorias {
+            padding: 70px 5%;
+            background-color: #F3EFE8; /* Beige suave para diferenciar sección */
+        }
+
+        .contenedor {
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        .titulo-seccion {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .titulo-seccion h3 {
+            font-size: 28px;
+            color: #262B28;
+            margin-bottom: 8px;
+        }
+
+        .titulo-seccion p {
+            color: #6B706C;
+            font-size: 15px;
+        }
+
+        .grid-categorias {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tarjeta-categoria {
+            background-color: #FAF7F2;
+            border: 1px solid #E5DFD3;
+            border-radius: 16px;
+            padding: 28px 20px;
+            width: 205px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .tarjeta-categoria:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(92, 115, 98, 0.12);
+            border-color: #C7D1C9;
+        }
+
+        .icono-categoria {
+            font-size: 32px;
+            background-color: #EFECE6;
+            width: 60px;
+            height: 60px;
+            line-height: 60px;
+            border-radius: 14px;
+            margin: 0 auto 16px auto;
+        }
+
+        .tarjeta-categoria h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: #2E3330;
+        }
+
+        .tarjeta-categoria p {
+            font-size: 13px;
+            color: #747A76;
+        }
+
+        /* SECCIÓN PANEL / ACCESO (SEGUNDA IMAGEN INTEGRADA EN ARMONÍA) */
+        .seccion-sistema {
+            padding: 80px 5%;
+            background-color: #FAF7F2;
+        }
+
+        .contenedor-sistema {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #EFECE6;
+            border-radius: 24px;
+            padding: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            flex-wrap: wrap;
+            border: 1px solid #E2DBD0;
+        }
+
+        .info-sistema {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .info-sistema h3 {
+            font-size: 26px;
+            margin-bottom: 12px;
+            color: #262B28;
+        }
+
+        .info-sistema p {
+            font-size: 14px;
+            color: #5E6460;
+            margin-bottom: 20px;
+        }
+
+        .lista-beneficios {
+            list-style: none;
+            font-size: 14px;
+            color: #4A5E50;
+            font-weight: 500;
+        }
+
+        .lista-beneficios li {
+            margin-bottom: 8px;
+        }
+
+        .tarjeta-login {
+            background-color: #FAF7F2;
+            padding: 32px;
+            border-radius: 18px;
+            width: 340px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid #E5DFD3;
+        }
+
+        .tarjeta-login h4 {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .tarjeta-login p {
+            font-size: 13px;
+            color: #787D79;
+            margin-bottom: 20px;
+        }
+
+        .campo {
+            margin-bottom: 15px;
+        }
+
+        .campo label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #4A504C;
+        }
+
+        .campo input {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 8px;
+            border: 1px solid #D5CEC0;
+            background-color: #FFFFFF;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .campo input:focus {
+            outline: none;
+            border-color: #5C7362;
+        }
+
+        .btn-ancho {
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        .enlace-olvido {
+            display: block;
+            text-align: center;
+            margin-top: 14px;
+            font-size: 12px;
+            color: #5C7362;
+            text-decoration: none;
+        }
+
+        /* FOOTER */
+        .footer {
+            background-color: #E8E2D7;
+            padding: 35px 5%;
+            border-top: 1px solid #DCD5C7;
+            font-size: 14px;
+            color: #4A504C;
+        }
+
+        .contenedor-footer {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .frase-footer {
+            font-style: italic;
+            color: #5C7362;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO (HEADER) -->
+    <header class="header">
+        <div class="contenedor-header">
+            <div class="marca">
+                <div class="logo-circulo">PP</div>
+                <div class="texto-marca">
+                    <h1>Librería Pedro Poveda</h1>
+                    <span>Formación Técnica Especializada</span>
+                </div>
+            </div>
+
+            <nav class="navegacion">
+                <a href="#inicio">Inicio</a>
+                <a href="#categorias">Categorías</a>
+                <a href="#panel-admin">Sistema</a>
+                <a href="#contacto">Contacto</a>
+                <a href="#panel-admin" class="btn-acceso">Acceso Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- SECCIÓN PRINCIPAL (HERO) -->
+    <section id="inicio" class="hero">
+        <div class="contenedor-hero">
+            <div class="hero-texto">
+                <span class="etiqueta-suave">Papelería &amp; Material Escolar</span>
+                <h2>Todo lo que necesitas para aprender y crear.</h2>
+                <p>Encuentra cuadernos, bolígrafos, lápices y material técnico seleccionado con calidad para acompañarte durante todo el año escolar.</p>
+                
+                <div class="hero-botones">
+                    <a href="#categorias" class="btn-primario">Ver Productos</a>
+                    <a href="#contacto" class="btn-secundario">Ubicación y Horarios</a>
+                </div>
+            </div>
+
+            <div class="hero-imagen">
+                <img src="https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=800&q=80" alt="Útiles escolares minimalistas">
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE CATEGORÍAS -->
+    <section id="categorias" class="categorias">
+        <div class="contenedor">
+            <div class="titulo-seccion">
+                <h3>Categorías Principales</h3>
+                <p>Explora nuestro catálogo organizado por tipo de material</p>
+            </div>
+
+            <div class="grid-categorias">
+                <div class="tarjeta-categoria">
+                    <div class="icono-categoria">📓</div>
+                    <h4>Cuadernos</h4>
+                    <p>Anillados, empastados y hojas de carpeta.</p>
+                </div>
+
+                <div class="tarjeta-categoria">
+                    <div class="icono-categoria">✒️</div>
+                    <h4>Bolígrafos</h4>
+                    <p>Tinta gel, micropunta y marcadores.</p>
+                </div>
+
+                <div class="tarjeta-categoria">
+                    <div class="icono-categoria">✏️</div>
+                    <h4>Lápices y Colores</h4>
+                    <p>Grafito técnico, acuarelables y estuches.</p>
+                </div>
+
+                <div class="tarjeta-categoria">
+                    <div class="icono-categoria">📐</div>
+                    <h4>Geometría y Arte</h4>
+                    <p>Reglas, compases, escuadras y cartulinas.</p>
+                </div>
+
+                <div class="tarjeta-categoria">
+                    <div class="icono-categoria">📁</div>
+                    <h4>Carpetas</h4>
+                    <p>Archivadores, sobres y organizadores.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN ACCESO AL SISTEMA / REGISTRO -->
+    <section id="panel-admin" class="seccion-sistema">
+        <div class="contenedor-sistema">
+            <div class="info-sistema">
+                <span class="etiqueta-suave">Gestión Interna</span>
+                <h3>Sistema de Gestión Comercial</h3>
+                <p>Espacio exclusivo para el control de inventario, registro de proveedores, ventas del mes y seguimiento de stock bajo de la librería.</p>
+                <ul class="lista-beneficios">
+                    <li>✓ Control de productos y existencias</li>
+                    <li>✓ Registro rápido de clientes y ventas</li>
+                    <li>✓ Reportes mensuales organizados</li>
+                </ul>
+            </div>
+
+            <div class="tarjeta-login">
+                <h4>Iniciar Sesión</h4>
+                <p>Ingresa tus credenciales de encargado</p>
+                <form>
+                    <div class="campo">
+                        <label for="usuario">Usuario</label>
+                        <input type="text" id="usuario" placeholder="Ej. cmendez">
+                    </div>
+                    <div class="campo">
+                        <label for="password">Contraseña</label>
+                        <input type="password" id="password" placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn-primario btn-ancho">Entrar al Panel</button>
+                    <a href="#" class="enlace-olvido">¿Olvidaste tu contraseña?</a>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA (FOOTER) -->
+    <footer id="contacto" class="footer">
+        <div class="contenedor-footer">
+            <div>
+                <strong>Librería Escolar Pedro Poveda</strong>
+                <p>Plazuela Tarija • Cochabamba, Bolivia</p>
+            </div>
+            <div>
+                <p>Teléfono: 43339394</p>
+                <p class="frase-footer">"Aprender es mejor con los mejores útiles"</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
